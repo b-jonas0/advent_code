@@ -1,5 +1,27 @@
 #!python3
-# https://adventofcode.com/2026/day/3
+""" https://adventofcode.com/2026/day/3
+
+For the twist, I have three solutions chosen by the variables `fourway, twoway`.
+
+1. Count every square four times, going clockwise starting from each of its four corners, 
+then divide the count by 4.  
+This is the slowest solution.  
+It's also supposed to be the easiest solution to implement, 
+except I was stuck debugging it for a long time because I accidentally wrote
+`(0 != rz and 0 != cz)` instead of `(0 != rz or 0 != cz)`,
+which excluded all axis-parallel squares (those counted for the first star).
+2. Count every square twice, going clockwise starting from one of its corners
+where the second corner is in a later row, or a later column in the same row.
+This works because exactly one of two opposite sides of the square
+can be counted as the first side.
+Divide the count by two.
+This might be the hardest to understand,
+but it's what I implemented first, and it got me the second star.
+3. Count every square once, going clockwise from the corner
+where the second corner is in the same or later row and a later column.
+This is the fastest, but I realized that it works the last.
+"""
+
 import sys, re
 
 def die(pat, *pla):

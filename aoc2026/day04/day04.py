@@ -1,5 +1,5 @@
 #!python3
-# https://adventofcode.com/2026/day/3
+# https://adventofcode.com/2026/day/4
 import sys, re, secrets, itertools, math, numpy as np
 from math import sqrt, hypot, floor, ceil, trunc, inf, \
     log, exp, sin, cos, tan, asin, acos, atan, \
