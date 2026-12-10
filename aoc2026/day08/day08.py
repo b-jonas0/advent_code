@@ -1,5 +1,21 @@
 #!python3
-# https://adventofcode.com/2026/day/8
+""" https://adventofcode.com/2026/day/8
+
+For the twist, I generate the first 40_000_000 letters of the expanded string,
+then skip ahead to near where the solution has to be read,
+then generate part of the string around that.
+This works because the rule copies characters only from the start of the string.
+
+This solution is inefficient but didn't require me to think.
+It only works because the offset 10**14 is so low.
+If the puzzle author had chosen a higher offset, say 10**28,
+then I'd have to write a much faster solution that requires more thinking to set up.
+This would trace each character back to a chain of where it's copied from.
+Each character at position x in the long string 
+is copied from somewhere around position sqrt(2 * x),
+so for each character it takes only a few steps to trace it back to the seed.
+"""
+
 import sys, re, secrets, itertools, math, numpy as np
 from math import sqrt, hypot, floor, ceil, trunc, inf, \
     log, exp, sin, cos, tan, asin, acos, atan, \
