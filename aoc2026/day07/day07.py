@@ -53,6 +53,12 @@ def save_coord(p, x, y, stmt):
         if "SHOVEL" == p or "X" == p:
             warn("solution: %s at %s,%s", p, x, y)
 def solve_simple():
+    """ This solves the first star.  
+    The rules marked with use_backwards_inference are not necessary,
+    but I mistakenly thought that they were when I implemented this.
+    For the second star even that is not enough.
+    """
+    use_backwards_inference = False
     global coord_d, ready_v
     coord_d, ready_v, ready_pos = dict(), [None], 0
     while ready_pos < len(ready_v):
@@ -69,7 +75,7 @@ def solve_simple():
                     if not isinstance(p1, str): die("error: invalid statement from second point %r", stmt)
                     if p1 in coord_d:
                         save_coord(p0, coord_d[p1][0] + sx, coord_d[p1][1] + sy, stmt)
-                    elif p0 in coord_d:
+                    elif use_backwards_inference and p0 in coord_d:
                         save_coord(p1, coord_d[p0][0] - sx, coord_d[p0][1] - sy, stmt)
             else: # p0 is between p1 and p2
                 if not (None == sx and None == sy): die("error: invalid statement between %r", stmt)
@@ -79,15 +85,21 @@ def solve_simple():
                     xb, yb = coord_d[p1][0] + coord_d[p2][0], coord_d[p1][1] + coord_d[p2][1]
                     if 0 != xb % 2 or 0 != yb % 2: die("error: non-integer midpoint %r %r %r", stmt, coord_d[p1], coord_d[p2])
                     save_coord(p0, xb // 2, yb // 2, stmt)
-                elif p0 in coord_d and p1 in coord_d:
+                elif use_backwards_inference and p0 in coord_d and p1 in coord_d:
                     save_coord(p2, coord_d[p0][0] * 2 - coord_d[p1][0], coord_d[p0][1] * 2 - coord_d[p1][1], stmt)
-                elif p0 in coord_d and p2 in coord_d:
+                elif use_backwards_inference and p0 in coord_d and p2 in coord_d:
                     save_coord(p1, coord_d[p0][0] * 2 - coord_d[p2][0], coord_d[p0][1] * 2 - coord_d[p2][1], stmt)
         ready_pos += 1
     warn("info: done simple solve %s %s", len(ready_v), len(coord_d))
 solve_simple()
 
 def solve_full():
+    """ This solves both stars.  
+    It just encodes the clues in an underdetermined system of linear equations,
+    then solves that system with numpy.linalg .
+    The system is sparse, but here we're using a dense solver. 
+    We get away with that because the input is small enough.
+    """
     special_var_v = ["SHOVEL", "X"]
     index_point = dict()
     index_count = 2
